@@ -1,0 +1,54 @@
+{
+  "name": "@cleverwing/dsh-dafeiyu-tts",
+  "version": "0.1.0",
+  "description": "大肥鱼云端 TTS (tts.licoai.tech) DeepSeek Harness (DSH) 插件 + CLI + OpenAI 兼容本地桥接：0 显存占用、上海直连、4 套官方声线 + 10 秒克隆 + 12 个实测零漏读中文语气词",
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "dsh-dafeiyu-tts": "lib/cli.js"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./dsh/cordis.patch.yml": "./dsh/cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "dsh",
+    "README.md"
+  ],
+  "keywords": [
+    "deepseek",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "tts",
+    "dafeiyu",
+    "coopanion",
+    "drama-3",
+    "voice-clone",
+    "openai-tts"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "homepage": "https://tts.licoai.tech/",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1",
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.2"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": { "optional": true },
+    "@deepseek-ai/dsh-tools": { "optional": true }
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./dsh/cordis.patch.yml"
+    }
+  }
+}
