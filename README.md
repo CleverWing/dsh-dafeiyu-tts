@@ -4,6 +4,7 @@
 > 零第三方运行时依赖，专为 **DeepSeek Harness (DSH)**、**Coopanion**、**SillyTavern**、**AstrBot**、**OpenClaw** 与 B 站 / 抖音 AI 直播间打造。
 
 - 官网试听与控制台：[https://tts.licoai.tech/](https://tts.licoai.tech/)
+- B 站官方账号与 24h 自动发码小店：[大肥鱼TTS](https://space.bilibili.com/3632305985817250)（含最新 ASMR / 音效 / 歌声实测演示视频）
 - 横向实测对比（vs Edge-TTS / 本地 GPT-SoVITS / MiniMax）：[https://tts.licoai.tech/compare/](https://tts.licoai.tech/compare/)
 - AI Agent 60 秒自安装文档：[https://tts.licoai.tech/skill.md](https://tts.licoai.tech/skill.md)
 - DSH / Coopanion 图文接入页：[https://tts.licoai.tech/dsh-voice/](https://tts.licoai.tech/dsh-voice/)
@@ -76,4 +77,4 @@ npm test
 
 ## License
 
-MIT · 云端语音服务与客服支持（QQ `710397525`）见 [https://tts.licoai.tech/](https://tts.licoai.tech/)
+MIT · 云端语音服务与客服支持：B 站官方账号 [大肥鱼TTS](https://space.bilibili.com/3632305985817250) · QQ `710397525` · 官网 [https://tts.licoai.tech/](https://tts.licoai.tech/)
