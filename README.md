@@ -8,6 +8,7 @@
 - 横向实测对比（vs Edge-TTS / 本地 GPT-SoVITS / MiniMax）：[https://tts.licoai.tech/compare/](https://tts.licoai.tech/compare/)
 - AI Agent 60 秒自安装文档：[https://tts.licoai.tech/skill.md](https://tts.licoai.tech/skill.md)
 - DSH / Coopanion 图文接入页：[https://tts.licoai.tech/dsh-voice/](https://tts.licoai.tech/dsh-voice/)
+- 手机听书 / 开源阅读 Legado / SillyTavern 酒馆零代码指南：[https://tts.licoai.tech/reading-tts/](https://tts.licoai.tech/reading-tts/)
 
 ---
 
