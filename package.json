@@ -1,6 +1,6 @@
 {
   "name": "@cleverwing/dsh-dafeiyu-tts",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "大肥鱼云端音频平台 (tts.licoai.tech) DeepSeek Harness (DSH 0.2/0.3) 双端插件：0 显存、6 原生工具（TTS+ASMR+点歌）、图形设置页、自动朗读/安静模式、IndexedDB 缓存、蓝牙防吞字与 OpenAI 全协议兼容",
   "type": "module",
   "main": "lib/index.js",
