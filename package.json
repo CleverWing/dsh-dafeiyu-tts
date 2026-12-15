@@ -1,7 +1,7 @@
 {
   "name": "@cleverwing/dsh-dafeiyu-tts",
-  "version": "0.1.0",
-  "description": "大肥鱼云端 TTS (tts.licoai.tech) DeepSeek Harness (DSH) 插件 + CLI + OpenAI 兼容本地桥接：0 显存占用、上海直连、4 套官方声线 + 10 秒克隆 + 12 个实测零漏读中文语气词",
+  "version": "0.2.0",
+  "description": "大肥鱼云端音频平台 (tts.licoai.tech) DeepSeek Harness (DSH 0.2/0.3) 双端插件：0 显存、6 原生工具（TTS+ASMR+点歌）、图形设置页、自动朗读/安静模式、IndexedDB 缓存、蓝牙防吞字与 OpenAI 全协议兼容",
   "type": "module",
   "main": "lib/index.js",
   "bin": {
@@ -10,6 +10,8 @@
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
+    "./settings-store": "./lib/settings-store.js",
+    "./web-ui": "./lib/web-ui.js",
     "./dsh/cordis.patch.yml": "./dsh/cordis.patch.yml",
     "./package.json": "./package.json"
   },
@@ -24,6 +26,7 @@
     "dsh-plugin",
     "cordis",
     "tts",
+    "asmr",
     "dafeiyu",
     "coopanion",
     "drama-3",
@@ -37,7 +40,7 @@
   "homepage": "https://tts.licoai.tech/",
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.1",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.2"
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.4.0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": { "optional": true },
@@ -47,8 +50,11 @@
     "test": "node --test \"test/*.test.mjs\""
   },
   "dsh": {
+    "compat": ">=0.2.0-rc.1 <0.4.0",
     "bundle": {
       "patch": "./dsh/cordis.patch.yml"
-    }
+    },
+    "settingsUrl": "/dafeiyu-tts/settings",
+    "clientScript": "/dafeiyu-tts/client.js"
   }
 }
