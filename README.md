@@ -1,58 +1,85 @@
-# `@cleverwing/dsh-dafeiyu-tts` v0.2.0 · 大肥鱼云端音频平台双端插件（DSH 0.2/0.3 / Coopanion / 音色工坊 / OpenAI 兼容）
+# 大肥鱼 TTS · DeepSeek Harness 中文语音插件
 
-> **给你家的大肥鱼换上 0 显存占用、上海直连、带 12 个真实语气词、真双耳 ASMR 与 Seed-VC 点歌翻唱的云端全能声带。**
-> 零第三方运行时依赖，拯救 **8GB 显存 / AMD 显卡 / Mac / 轻薄本**，免下载 7GB 本地模型。
+给桌宠、听书应用和机器人合成中文语音，不需要本地模型。包含 DSH 插件、Node.js 客户端、命令行和 [Agent Skill](skills/dafeiyu-tts/SKILL.md)。
 
-- 官网试听（含随机台词 + 标签插入在线试音台）与控制台：[https://tts.licoai.tech/](https://tts.licoai.tech/)
-- B 站官方账号与 24h 自动发码小店：[大肥鱼TTS](https://space.bilibili.com/3632305985817250)
-- AI Agent 60 秒自安装文档：[https://tts.licoai.tech/skill.md](https://tts.licoai.tech/skill.md)
-- 主流生态直连教程（音色工坊 / Coopanion / QQ Bot）：[https://tts.licoai.tech/dsh-voice/](https://tts.licoai.tech/dsh-voice/)
+[免登录听样音](https://tts.licoai.tech/audio/site_chuckle.mp3) · [配置教程](https://tts.licoai.tech/dsh-voice/?src=github) · [注册与套餐](https://tts.licoai.tech/?src=github#pricing) · [OpenAPI](https://tts.licoai.tech/openapi.json)
 
----
+**代码 MIT 开源，语音服务付费。** 样音为预录，不扣时长。自定义合成会将文本、音色和语音参数发送到云端，使用账号的每周额度；自动朗读默认关闭。只使用本人或获授权的声音。
 
-## v0.2.0 重磅升级特性
+## 我该用哪一种？
 
-1. **完整 6 个原生 DSH Agent 工具（与 `skill.md` 100% 同步）**：
-   - `dafeiyu_tts_speak`：20 套内置声线 + 10 秒免费克隆，支持 `mp3` / `opus` / `wav` / `pcm`、`sample_rate`（16k/24k/44.1k）与 `speed`（0.5–2.0）
-   - `dafeiyu_tts_asmr`：44.1kHz 真双耳立体声 AI 娘 ASMR（舔耳/口腔音/采耳/扫麦/史莱姆/吹耳，15–300 秒）
-   - `dafeiyu_tts_song_list`：免费浏览云端 Seed-VC 翻唱曲库
-   - `dafeiyu_tts_song_request`：按歌名或 BV 号点歌学唱（失败自动全额退还时长）
-   - `dafeiyu_tts_voices`：列出全部 20 套内置声线与个人克隆声线
-   - `dafeiyu_tts_usage`：查看本周已用与剩余合成时长
-2. **DSH 双端 Web UI 设置面板 & 浏览器朗读层（`/dafeiyu-tts/settings` + `/dafeiyu-tts/client.js`）**：
-   - 宿主安全保存密钥至 `~/.dsh/dafeiyu-tts/settings.json`（重启 DSH 绝不丢失，前端永不暴露明文 Key）
-   - 每条 AI 回复旁自动挂载 **▶ 朗读 / ⏹ 停止 / ⬇ 下载音频** 按钮
-   - **IndexedDB 本地缓存**：重复收听同一条回复 0 二次计费
-   - **即时打断（`Esc` 或切句立即 Abort）** + **蓝牙耳机 120ms 防吞字静音缓冲** + **播完释放 AudioContext 不阻止系统睡眠**
-   - **自动朗读 + 安静模式 + 智能跳过代码块/表格/URL/文件路径/颜文字 + 按会话/角色卡绑定音色**
-3. **注册标准 `speechSynthesis` 宿主服务 & 兼容 DSH `0.2.x` 与 `0.3.0-rc.1`**，可无缝对接 `dsh-pet`、`dsh-qqbot`、`dsh-novel`。
+- **已有音色工坊**：不必再装本插件。在同一 DSH 实例启用 `dsh-xiaomi-tts` 与 `dsh-speech-provider-adapter`。从[适配器 0.1.6](https://github.com/ppy-web/dsh-speech-provider-adapter/releases/tag/v0.1.6) 起，选「新增 → 大肥鱼 TTS」，填写本人密钥，验证连接、拉取音色，保存并接管。自动朗读只开一处。
+- **已有 OpenAI 兼容客户端**：只配置语音，不修改聊天模型。Base URL 为 `https://tts.licoai.tech/tts-api/v1`，模型 `drama-3-tts`，音色 `deepseek`。如需完整地址，用 `https://tts.licoai.tech/tts-api/v1/audio/speech`。不要重复拼接 `/v1`。
+- **需要 AI 帮忙配置**：将下面一句发给助手，无需在聊天中传密钥。
 
----
+> 请阅读 https://tts.licoai.tech/skill.md ，选择适合我当前客户端的一种接入方式。保留原有配置，默认使用 deepseek。先检查连接，不要向我索取或展示密钥，合成前请先确认。
 
-## 快速安装与使用
+## 独立插件与 CLI
 
-### 1. 作为 DSH 插件安装
-```bash
+### 先免费试听
+
+Node.js 18.18+，建议使用当前 LTS。宿主另有 Node 版本要求时以宿主为准。在新项目中安装[预构建包](https://github.com/CleverWing/dsh-dafeiyu-tts/releases/tag/v0.2.2)，不需要在 npm 搜索包名：
+
+```sh
+npm install --ignore-scripts https://tts.licoai.tech/downloads/dsh-dafeiyu-tts-0.2.2.tgz
+npx --no-install dsh-dafeiyu-tts sample --out sample.mp3
+npx --no-install dsh-dafeiyu-tts doctor
+```
+
+`sample` 只下载固定的官方预录，拒绝覆盖已有文件。`doctor` 只查服务状态，不合成。直接使用仓库源码时可把 `npx --no-install dsh-dafeiyu-tts` 换成 `node lib/cli.js`。
+
+### 启用 DSH 工具
+
+安装 CLI 不会自动修改 DSH。使用支持 GitHub 来源的 Web 宿主时，在对应的终端执行：
+
+```sh
 dsh plugin --profile web add github:CleverWing/dsh-dafeiyu-tts
 ```
-安装后访问 `/dafeiyu-tts/settings` 或运行 `dsh-dafeiyu-tts ui` 在图形面板填入 `dfy_sk_...` 密钥并保存即可生效。
 
-### 2. 直连音色工坊 / Coopanion / QQ Bot / SillyTavern / Legado
-- **Base URL**：`https://tts.licoai.tech/tts-api/v1`（已原生支持 `GET /v1/models`、`GET /v1/voices`、`POST /v1/audio/speech`）
-- **API Key**：`dfy_sk_...`
-- **Model**：`drama-3`（或 `tts-1`）
-- **Voice**：`deepseek` / `claude` / `gemini` / `gpt` / `fish-ad-xuejie` / `qwen-sichuan-female-zh` 等 20 套内置声线或个人克隆 ID
-- **Format**：推荐 `mp3`（省 10 倍流量，兼容 QQ 语音条与手机端）或 `wav` / `opus`
+在插件管理启用并重载。桌面端和 Web 配置不一定共用，桌面端优先使用应用内插件管理；如果只允许公开 npm 包名，请使用上方音色工坊预设。独立插件不接管工坊的供应商注册表。
 
-### 3. CLI 命令行
-```bash
-export DAFEIYU_TTS_API_KEY="dfy_sk_你的密钥"
+启用后先检查 `dafeiyu_tts_voices`、`dafeiyu_tts_usage`，确认连接和余额。`dafeiyu_tts_speak` 生成指定文本，`dafeiyu_tts_asmr` 合成双耳音频，`dafeiyu_tts_song_list` 浏览曲库，`dafeiyu_tts_song_request` 点歌。工具是否可见还取决于宿主配置和当前会话授权。
 
-node lib/cli.js speak "[轻笑] 行，这事我记住了！" --voice deepseek --format mp3 --out demo.mp3
-node lib/cli.js asmr --triggers 舔耳,吹耳 --voice claude --duration 30 --out asmr.wav
-node lib/cli.js sing "雨过后的风景" --voice deepseek --out song.mp3
-node lib/cli.js ui --port 18095      # 启动图形化设置与试听面板
-node lib/cli.js proxy --port 18094   # 启动本地 OpenAI 兼容桥接
+### 配置自己的语音
+
+到[控制台](https://tts.licoai.tech/?src=github&entry=plugin#console)购买或兑换。推荐使用 `DAFEIYU_TTS_API_KEY` 环境变量。也可从本机访问宿主的 `/dafeiyu-tts/settings`，或运行下面的 `ui`。保存到设置页的密钥在本机 `DSH_HOME`（默认 `~/.dsh`）下的 `dafeiyu-tts/settings.json`，请保护好这个文件。不要通过聊天、URL、截图或仓库分享密钥。
+
+```sh
+npx --no-install dsh-dafeiyu-tts ui --port 18095
 ```
 
-MIT · 官网 [https://tts.licoai.tech/](https://tts.licoai.tech/) · B 站官方 [大肥鱼TTS](https://space.bilibili.com/3632305985817250) · QQ `710397525`
+在本机打开 `http://127.0.0.1:18095/dafeiyu-tts/settings`。保存后拉取音色，再试一句；终端用 `Ctrl+C` 停止。Web 消息按钮依赖宿主的网页注入能力。合成和下载可复用本地缓存，安静模式暂停自动朗读，`Esc` 停止播放。中断已发出的合成请求不保证退还额度。
+
+以下第一行只校验音色，其余示例需要付费额度，按需单独执行：
+
+```sh
+npx --no-install dsh-dafeiyu-tts doctor --verify
+npx --no-install dsh-dafeiyu-tts speak "[轻笑] 你好，听见了吗？" --voice deepseek --format mp3 --out hello.mp3
+npx --no-install dsh-dafeiyu-tts asmr --triggers brush --voice claude --duration 30 --out asmr.wav
+npx --no-install dsh-dafeiyu-tts sing "雨过后的风景" --voice deepseek --out song.mp3
+```
+
+## Node.js 与其他客户端
+
+```js
+import { DaFeiYuTtsClient } from '@cleverwing/dsh-dafeiyu-tts/client';
+
+const tts = new DaFeiYuTtsClient(); // 从环境读取密钥
+const { voices } = await tts.listVoices();
+console.log(voices.length);
+// 确认需要消耗额度后，再合成一句：
+// await tts.speak('你好，听见了吗？', { voice: 'deepseek', format: 'wav', outPath: 'hello.wav' });
+```
+
+推荐 ID：`deepseek` 大肥鱼、`claude` 小克、`gemini2` 吉奇猫 2、`gpt2` 龙娘 2。旧版 `gemini` / `gpt` 兼容；个人声音以账户音色目录为准。语气标签要配正文，显示字幕时剥离标签。
+
+- [AstrBot](https://tts.licoai.tech/astrbot-tts/?src=github)：OpenAI TTS(API) 请求 WAV。不要把聊天提供商地址改为 Speech 接口。
+- [Readest、Legado 与 SillyTavern](https://tts.licoai.tech/reading-tts/?src=github)：Readest 可通过 `/audio/voices` 发现音色；长文本建议先单并发，或用 `createSpeechJob`、`getSpeechJob`、`downloadSpeechJobAudio`。
+- [Coopanion、DSH Go 与 QQ 机器人](https://tts.licoai.tech/ecosystem/?src=github)：先检查客户端是否支持自定义 HTTP 请求。可选本地桥接命令 `dsh-dafeiyu-tts proxy --port 18094` 仅用于可信本机，不对外暴露。
+- [OpenAI 兼容接入](https://tts.licoai.tech/openai-tts/?src=github) 与 [原生 API](https://tts.licoai.tech/guide/?src=github)：字段分别是 `input` + `response_format` 和 `text` + `format`。
+
+开发验证：`npm test` 和 `npm run test:pack`。均可离线运行，不需要真实密钥或扣费合成。
+
+## English
+
+DaFeiYu is a hosted Chinese speech service. The DSH plugin, Node client and CLI are open source; custom synthesis sends text to the service and requires a paid key. Try the [prerecorded sample](https://tts.licoai.tech/audio/site_chuckle.mp3) first. For OpenAI-compatible **speech** clients, use `https://tts.licoai.tech/tts-api/v1`, model `drama-3-tts`, voice `deepseek`. See the [agent instructions](https://tts.licoai.tech/skill.md) and [machine-readable contract](https://tts.licoai.tech/openapi.json).

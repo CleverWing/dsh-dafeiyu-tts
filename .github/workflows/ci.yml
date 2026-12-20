@@ -12,5 +12,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
       - run: npm test
+      - run: npm run test:pack
+      - name: Register and unload tools with DSH
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dsh" --ignore-scripts --no-audit --no-fund \
+            '@deepseek-ai/cordis@~4.2.1' '@deepseek-ai/dsh-tools@0.3.0-rc.4' \
+            '@deepseek-ai/dsh-system-prompt@0.3.0-rc.4' '@deepseek-ai/dsh-tool-registry-native@0.3.0-rc.4'
+          node scripts/check-dsh.mjs "$RUNNER_TEMP/dsh"

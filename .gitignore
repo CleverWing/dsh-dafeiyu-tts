@@ -1,6 +1,7 @@
 node_modules/
 *.wav
 *.mp3
+*.tgz
 *.log
 .env
 .DS_Store

@@ -1,7 +1,13 @@
 {
   "name": "@cleverwing/dsh-dafeiyu-tts",
-  "version": "0.2.1",
-  "description": "大肥鱼云端音频平台 (tts.licoai.tech) DeepSeek Harness (DSH 0.2/0.3) 双端插件：0 显存、6 原生工具（TTS+ASMR+点歌）、图形设置页、自动朗读/安静模式、IndexedDB 缓存、蓝牙防吞字与 OpenAI 全协议兼容",
+  "version": "0.2.2",
+  "description": "大肥鱼 TTS · Chinese speech for DeepSeek Harness (DSH). 中文语音、音色查询、听书与点歌，含 Agent Skill、Node.js 客户端和命令行。预录试听免费，云端合成需付费。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CleverWing/dsh-dafeiyu-tts.git"
+  },
+  "bugs": { "url": "https://github.com/CleverWing/dsh-dafeiyu-tts/issues" },
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "type": "module",
   "main": "lib/index.js",
   "bin": {
@@ -18,12 +24,16 @@
   "files": [
     "lib",
     "dsh",
+    "skills/dafeiyu-tts/SKILL.md",
     "README.md"
   ],
   "keywords": [
     "deepseek",
     "dsh",
     "dsh-plugin",
+    "deepseek-harness",
+    "agent-skills",
+    "chinese-tts",
     "cordis",
     "tts",
     "asmr",
@@ -35,22 +45,26 @@
   ],
   "license": "MIT",
   "engines": {
-    "node": ">=18.18"
+    "node": ">=18.18",
+    "dsh": ">=0.2.0-rc.1 <0.4.0 || ^0.2.1-0 || ^0.2.2-0 || ^0.2.3-0 || ^0.3.0-0"
   },
-  "homepage": "https://tts.licoai.tech/",
+  "homepage": "https://tts.licoai.tech/dsh-voice/?src=npm",
   "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.0.1",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.4.0"
+    "@deepseek-ai/cordis": ">=4.0.1 <5 || ^4.2.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.4.0 || ^0.2.1-0 || ^0.2.2-0 || ^0.2.3-0 || ^0.3.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": { "optional": true },
     "@deepseek-ai/dsh-tools": { "optional": true }
   },
   "scripts": {
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test",
+    "test:pack": "node scripts/check-package.mjs",
+    "prepublishOnly": "npm test && npm run test:pack"
   },
   "dsh": {
-    "compat": ">=0.2.0-rc.1 <0.4.0",
+    "manifestVersion": 1,
+    "compat": ">=0.2.0-rc.1 <0.4.0 || ^0.2.1-0 || ^0.2.2-0 || ^0.2.3-0 || ^0.3.0-0",
     "bundle": {
       "patch": "./dsh/cordis.patch.yml"
     },
