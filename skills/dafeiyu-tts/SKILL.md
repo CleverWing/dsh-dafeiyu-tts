@@ -16,7 +16,7 @@ metadata:
 
 1. **DSH 音色工坊**：同一宿主内启用音色工坊 `dsh-xiaomi-tts` 和供应商适配器 `dsh-speech-provider-adapter`。适配器从 0.1.6 起，点「新增 → 大肥鱼 TTS」，填入密钥 → 测试连接并拉取音色 → 保存与接管。不要再装第二套自动朗读。旧版才用下方手填参数。[步骤与版本要求](https://tts.licoai.tech/dsh-voice/?src=skill#workshop)
 2. **已有 OpenAI 兼容客户端**：只需配置 Speech，保留原聊天模型、记忆和人设。Base URL `https://tts.licoai.tech/tts-api/v1`，模型 `drama-3-tts`，音色 `deepseek`。只接受完整地址时用 `https://tts.licoai.tech/tts-api/v1/audio/speech`。不要重复拼接 `/v1`。
-3. **需要 DSH 工具、Node 或命令行**：[独立插件与预构建包](https://tts.licoai.tech/dsh-voice/?src=skill#plugin)。安装进当前宿主，Web 和桌面端的插件配置不一定共用。仅在用户同意后更改设置。已有插件时，先调用 `dafeiyu_tts_voices` 无合成测试，再按需要用 `dafeiyu_tts_speak`。独立 Node 客户端使用的服务根地址是 `https://tts.licoai.tech/tts-api`，自行追加版本。
+3. **需要 DSH 工具、Node 或命令行**：[独立插件](https://tts.licoai.tech/dsh-voice/?src=skill#plugin) 的 npm 包名是 `dsh-dafeiyu-tts`。仅在用户同意后安装。桌面端在应用内「添加插件」输入包名；Web 端用 `dsh plugin --profile web add dsh-dafeiyu-tts@latest`。两端不一定共用配置。已有插件时，先调用 `dafeiyu_tts_voices` 无合成测试，再按需要用 `dafeiyu_tts_speak`。Node 项目用 `npm install dsh-dafeiyu-tts`；独立 SDK 根地址是 `https://tts.licoai.tech/tts-api`，自行追加版本。
 4. **开发接口**：[OpenAPI JSON](https://tts.licoai.tech/openapi.json) · [Python / PowerShell](https://tts.licoai.tech/guide/?src=skill) · [OpenAI 兼容请求](https://tts.licoai.tech/openai-tts/?src=skill)。
 
 ## 验证，再发声

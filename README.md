@@ -2,7 +2,7 @@
 
 给桌宠、听书应用和机器人合成中文语音，不需要本地模型。包含 DSH 插件、Node.js 客户端、命令行和 [Agent Skill](skills/dafeiyu-tts/SKILL.md)。
 
-[免登录听样音](https://tts.licoai.tech/audio/site_chuckle.mp3) · [配置教程](https://tts.licoai.tech/dsh-voice/?src=github) · [注册与套餐](https://tts.licoai.tech/?src=github#pricing) · [OpenAPI](https://tts.licoai.tech/openapi.json)
+[免登录听样音](https://tts.licoai.tech/audio/site_chuckle.mp3) · [配置教程](https://tts.licoai.tech/dsh-voice/?src=github) · [注册与套餐](https://tts.licoai.tech/?src=github#pricing) · [npm](https://www.npmjs.com/package/dsh-dafeiyu-tts) · [OpenAPI](https://tts.licoai.tech/openapi.json)
 
 **代码 MIT 开源，语音服务付费。** 样音为预录，不扣时长。自定义合成会将文本、音色和语音参数发送到云端，使用账号的每周额度；自动朗读默认关闭。只使用本人或获授权的声音。
 
@@ -18,25 +18,24 @@
 
 ### 先免费试听
 
-Node.js 18.18+，建议使用当前 LTS。宿主另有 Node 版本要求时以宿主为准。在新项目中安装[预构建包](https://github.com/CleverWing/dsh-dafeiyu-tts/releases/tag/v0.2.2)，不需要在 npm 搜索包名：
+Node.js 18.18+，建议使用当前 LTS。宿主另有 Node 版本要求时以宿主为准。无需密钥即可运行：
 
 ```sh
-npm install --ignore-scripts https://tts.licoai.tech/downloads/dsh-dafeiyu-tts-0.2.2.tgz
-npx --no-install dsh-dafeiyu-tts sample --out sample.mp3
-npx --no-install dsh-dafeiyu-tts doctor
+npx dsh-dafeiyu-tts@latest sample --out sample.mp3
+npx dsh-dafeiyu-tts@latest doctor
 ```
 
-`sample` 只下载固定的官方预录，拒绝覆盖已有文件。`doctor` 只查服务状态，不合成。直接使用仓库源码时可把 `npx --no-install dsh-dafeiyu-tts` 换成 `node lib/cli.js`。
+`sample` 只下载固定的官方预录，拒绝覆盖已有文件。`doctor` 只查服务状态，不合成。在 Node 项目中用 `npm install dsh-dafeiyu-tts` 安装即可使用下方 SDK 和 CLI。也可通过[国内预构建包](https://tts.licoai.tech/downloads/dsh-dafeiyu-tts-0.2.2.tgz)或 [GitHub Release](https://github.com/CleverWing/dsh-dafeiyu-tts/releases/tag/v0.2.2) 下载。直接使用仓库源码时把 `npx --no-install dsh-dafeiyu-tts` 换成 `node lib/cli.js`。
 
 ### 启用 DSH 工具
 
-安装 CLI 不会自动修改 DSH。使用支持 GitHub 来源的 Web 宿主时，在对应的终端执行：
+安装 CLI 不会自动修改 DSH。**桌面端**在应用内「插件管理 → 添加插件」输入 `dsh-dafeiyu-tts`，安装、启用并重载。**Web 端**在对应终端执行：
 
 ```sh
-dsh plugin --profile web add github:CleverWing/dsh-dafeiyu-tts
+dsh plugin --profile web add dsh-dafeiyu-tts@latest
 ```
 
-在插件管理启用并重载。桌面端和 Web 配置不一定共用，桌面端优先使用应用内插件管理；如果只允许公开 npm 包名，请使用上方音色工坊预设。独立插件不接管工坊的供应商注册表。
+桌面端和 Web 配置不一定共用。旧版从 GitHub 安装的用户，请先停用旧副本，避免重复注册；设置文件位置不变。独立插件不接管工坊的供应商注册表。
 
 启用后先检查 `dafeiyu_tts_voices`、`dafeiyu_tts_usage`，确认连接和余额。`dafeiyu_tts_speak` 生成指定文本，`dafeiyu_tts_asmr` 合成双耳音频，`dafeiyu_tts_song_list` 浏览曲库，`dafeiyu_tts_song_request` 点歌。工具是否可见还取决于宿主配置和当前会话授权。
 
@@ -62,7 +61,7 @@ npx --no-install dsh-dafeiyu-tts sing "雨过后的风景" --voice deepseek --ou
 ## Node.js 与其他客户端
 
 ```js
-import { DaFeiYuTtsClient } from '@cleverwing/dsh-dafeiyu-tts/client';
+import { DaFeiYuTtsClient } from 'dsh-dafeiyu-tts/client';
 
 const tts = new DaFeiYuTtsClient(); // 从环境读取密钥
 const { voices } = await tts.listVoices();
