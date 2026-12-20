@@ -38,6 +38,24 @@ test('stripSpeechTags, filterReplyForSpeech, and prepareTtsText clean LLM artifa
   assert.ok(!filtered.includes('C:\\Users'));
 });
 
+test('auth errors point to registration or renewal without echoing the server body', async () => {
+  delete process.env.DAFEIYU_TTS_API_KEY;
+  await assert.rejects(new DaFeiYuTtsClient({ fetch: async () => { throw new Error('no request'); } }).listVoices(),
+    /DAFEIYU_TTS_API_KEY.*src=plugin&entry=plugin#register/);
+  for (const [status, anchor] of [[401, '#register'], [402, '#console'], [403, '#console']]) {
+    const client = new DaFeiYuTtsClient({
+      apiKey: 'offline-placeholder',
+      fetch: async () => new Response('{"referral":{"inviteUrl":"do-not-forward"}}', { status }),
+    });
+    await assert.rejects(client.listVoices(), err => {
+      assert.equal(err.status, status);
+      assert.ok(err.message.includes(`src=plugin&entry=plugin${anchor}`), err.message);
+      assert.ok(!err.message.includes('do-not-forward'));
+      return true;
+    });
+  }
+});
+
 test('DaFeiYuTtsClient supports speak (mp3/speed), asmr, listSongs, requestSong', async () => {
   const wav = fakeWavBuffer();
   const seen = [];

@@ -55,8 +55,8 @@ async function settingsPage(config = {}, speak = audioResponse) {
 }
 
 test('official sample is click-only, keyless and isolated from synthesis', async () => {
-  assert.match(html, /href="https:\/\/tts\.licoai\.tech\/\?src=plugin"/);
-  assert.match(html, /href="https:\/\/tts\.licoai\.tech\/dsh-voice\/"/);
+  assert.match(html, /href="https:\/\/tts\.licoai\.tech\/\?src=plugin&amp;entry=plugin#register"/);
+  assert.match(html, /href="https:\/\/tts\.licoai\.tech\/dsh-voice\/\?src=plugin"/);
   assert.match(html, /插件和音色工坊.*只开一边/);
   assert.doesNotMatch(html, /v0\.2\.0|20 套|<audio[^>]*\bsrc=/);
   const { fields, calls } = await settingsPage({ keyConfigured: false });

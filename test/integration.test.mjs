@@ -78,7 +78,7 @@ test('DSH registers managed prefix, UI script and JSON-safe tools without replac
       return new Response('ID3demo', { headers: { 'Content-Type': 'audio/mpeg' } });
     },
   });
-  assert.equal(service.version, '0.2.2');
+  assert.equal(service.version, '0.2.3');
   assert.equal(ctx.speechSynthesis, workshop);
   assert.equal(routes[0].kind, 'prefix');
   assert.equal(routes[0].path, '/dafeiyu-tts');

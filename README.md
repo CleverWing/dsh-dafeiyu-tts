@@ -25,7 +25,7 @@ npx dsh-dafeiyu-tts@latest sample --out sample.mp3
 npx dsh-dafeiyu-tts@latest doctor
 ```
 
-`sample` 只下载固定的官方预录，拒绝覆盖已有文件。`doctor` 只查服务状态，不合成。在 Node 项目中用 `npm install dsh-dafeiyu-tts` 安装即可使用下方 SDK 和 CLI。也可通过[国内预构建包](https://tts.licoai.tech/downloads/dsh-dafeiyu-tts-0.2.2.tgz)或 [GitHub Release](https://github.com/CleverWing/dsh-dafeiyu-tts/releases/tag/v0.2.2) 下载。直接使用仓库源码时把 `npx --no-install dsh-dafeiyu-tts` 换成 `node lib/cli.js`。
+`sample` 只下载固定的官方预录，拒绝覆盖已有文件。`doctor` 只查服务状态，不合成。在 Node 项目中用 `npm install dsh-dafeiyu-tts` 安装即可使用下方 SDK 和 CLI。也可通过[国内预构建包](https://tts.licoai.tech/downloads/dsh-dafeiyu-tts-0.2.3.tgz)或 [GitHub Release](https://github.com/CleverWing/dsh-dafeiyu-tts/releases/tag/v0.2.3) 下载。直接使用仓库源码时把 `npx --no-install dsh-dafeiyu-tts` 换成 `node lib/cli.js`。
 
 ### 启用 DSH 工具
 

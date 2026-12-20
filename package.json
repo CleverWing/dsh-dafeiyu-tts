@@ -1,6 +1,6 @@
 {
   "name": "dsh-dafeiyu-tts",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "大肥鱼 TTS · Chinese speech for DeepSeek Harness (DSH). 中文语音、音色查询、听书与点歌，含 Agent Skill、Node.js 客户端和命令行。预录试听免费，云端合成需付费。",
   "repository": {
     "type": "git",
